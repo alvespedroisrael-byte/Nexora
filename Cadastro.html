@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08080d">
+  <title>Criar conta — NEXORA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #08080d;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: #111019;
+      border: 1px solid #292435;
+      border-radius: 18px;
+      padding: 35px 28px;
+    }
+
+    .logo {
+      display: block;
+      width: 145px;
+      margin: 0 auto 25px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #aaa5b7;
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 19px;
+      background: #08080d;
+      border: 1px solid #393347;
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #a56aff;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #8b45e8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+    }
+
+    #message {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .links {
+      text-align: center;
+      color: #aaa5b7;
+      font-size: 14px;
+      margin-top: 25px;
+    }
+
+    a {
+      color: #b58af0;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <img src="assets/Logo.png" alt="NEXORA" class="logo">
+
+    <h1>Crie sua conta</h1>
+
+    <p class="subtitle">
+      Faça parte da experiência NEXORA.
+    </p>
+
+    <form id="signupForm">
+
+      <label for="username">Nome de usuário</label>
+      <input
+        type="text"
+        id="username"
+        placeholder="Como deseja ser chamado?"
+        minlength="3"
+        maxlength="30"
+        required
+      >
+
+      <label for="email">E-mail</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="seu@email.com"
+        required
+      >
+
+      <label for="password">Senha</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Mínimo de 8 caracteres"
+        minlength="8"
+        required
+      >
+
+      <label for="confirmPassword">Confirmar senha</label>
+      <input
+        type="password"
+        id="confirmPassword"
+        placeholder="Digite a senha novamente"
+        minlength="8"
+        required
+      >
+
+      <button type="submit" id="signupButton">
+        Criar minha conta
+      </button>
+
+      <p id="message"></p>
+
+    </form>
+
+    <div class="links">
+      Já tem uma conta?
+      <a href="login.html">Entrar</a>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL =
+      "https://ldvkdmjnktrgdhkrvgjm.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_LhL43K1a3EyoqohR8Vh7YA_FEotIzCQ";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const form = document.getElementById("signupForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("signupButton");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      if (username.length < 3) {
+        message.style.color = "#ff7777";
+        message.textContent = "O nome precisa ter pelo menos 3 caracteres.";
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        message.style.color = "#ff7777";
+        message.textContent = "As senhas não coincidem.";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Criando conta...";
+      message.textContent = "";
+
+      try {
+        const { error } = await supabaseClient.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: {
+              username: username
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        message.style.color = "#8ee6a0";
+        message.textContent =
+          "Cadastro enviado! Verifique seu e-mail para confirmar a conta.";
+
+        form.reset();
+
+      } catch (error) {
+        message.style.color = "#ff7777";
+        message.textContent = error.message;
+      }
+
+      button.disabled = false;
+      button.textContent = "Criar minha conta";
+    });
+  </script>
+
+</body>
+</html>

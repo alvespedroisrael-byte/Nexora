@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08080d">
+  <title>Entrar — NEXORA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #08080d;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      background: #111019;
+      border: 1px solid #292435;
+      border-radius: 18px;
+      padding: 35px 28px;
+    }
+
+    .logo {
+      display: block;
+      width: 150px;
+      margin: 0 auto 25px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aaa5b7;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 20px;
+      background: #08080d;
+      border: 1px solid #393347;
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #8b45e8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+    }
+
+    #message {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 14px;
+      color: #aaa5b7;
+    }
+
+    a {
+      color: #b58af0;
+      text-decoration: none;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: #aaa5b7;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-container">
+
+    <img src="assets/Logo.png" alt="NEXORA" class="logo">
+
+    <h1>Bem-vindo de volta</h1>
+    <p class="subtitle">Entre na sua conta NEXORA.</p>
+
+    <form id="loginForm">
+      <label for="email">E-mail</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="seu@email.com"
+        required
+      >
+
+      <label for="password">Senha</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Digite sua senha"
+        required
+      >
+
+      <button type="submit" id="loginButton">
+        Entrar
+      </button>
+
+      <p id="message"></p>
+    </form>
+
+    <div class="links">
+      Ainda não tem conta?
+      <a href="cadastro.html">Criar conta</a>
+    </div>
+
+    <a href="index.html" class="back">
+      ← Voltar para o início
+    </a>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL =
+      "https://ldvkdmjnktrgdhkrvgjm.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_LhL43K1a3EyoqohR8Vh7YA_FEotIzCQ";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("loginButton");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      button.disabled = true;
+      button.textContent = "Entrando...";
+      message.textContent = "";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        const { error } =
+          await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if (error) throw error;
+
+        message.style.color = "#8ee6a0";
+        message.textContent = "Login realizado com sucesso!";
+
+      } catch (error) {
+        message.style.color = "#ff7777";
+        message.textContent = error.message;
+      }
+
+      button.disabled = false;
+      button.textContent = "Entrar";
+    });
+  </script>
+
+</body>
+</html>

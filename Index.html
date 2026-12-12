@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08080d">
+
+  <title>NEXORA — Conectando marcas e pessoas</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #08080d;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      border-bottom: 1px solid #24212e;
+    }
+
+    .logo {
+      width: 145px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #c7c3d1;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #a56aff;
+    }
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      padding: 80px 10%;
+      background:
+        radial-gradient(ellipse at 80% 35%, #54239a35, transparent 55%);
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: #c49aff;
+      background: #8b42ff18;
+      border: 1px solid #7540b9;
+      padding: 7px 15px;
+      border-radius: 30px;
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: #a56aff;
+    }
+
+    .hero p {
+      color: #aaa5b7;
+      font-size: 17px;
+      max-width: 550px;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .primary {
+      background: #8b45e8;
+      color: white;
+    }
+
+    .primary:hover {
+      background: #a56aff;
+      transform: translateY(-2px);
+    }
+
+    .secondary {
+      border: 1px solid #514461;
+      color: white;
+    }
+
+    .secondary:hover {
+      border-color: #a56aff;
+    }
+
+    section {
+      padding: 85px 10%;
+    }
+
+    .section-title {
+      font-size: 34px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .section-description {
+      color: #aaa5b7;
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 45px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #111019;
+      border: 1px solid #292435;
+      padding: 28px;
+      border-radius: 14px;
+      transition: .2s;
+    }
+
+    .card:hover {
+      border-color: #8246c7;
+      transform: translateY(-4px);
+    }
+
+    .card .symbol {
+      font-size: 28px;
+      color: #a56aff;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 19px;
+    }
+
+    .card p {
+      color: #aaa5b7;
+      font-size: 14px;
+    }
+
+    .business {
+      background: #100d18;
+      border-top: 1px solid #292435;
+      border-bottom: 1px solid #292435;
+    }
+
+    .business-content {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .business-content p {
+      color: #aaa5b7;
+      margin: 20px 0 28px;
+    }
+
+    footer {
+      padding: 35px 8%;
+      text-align: center;
+      color: #777181;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #b58af0;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 16px 5%;
+      }
+
+      .logo {
+        width: 115px;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 520px;
+        padding: 65px 7%;
+      }
+
+      section {
+        padding: 65px 7%;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <img src="assets/Logo.png" alt="NEXORA" class="logo">
+
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#empresas">Empresas</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+
+        <span class="tag">UM NOVO CONCEITO DE CONEXÃO</span>
+
+        <h1>
+          Sua atenção tem<br>
+          <span>novas possibilidades.</span>
+        </h1>
+
+        <p>
+          A NEXORA conecta pessoas e empresas por meio
+          de campanhas interativas, criando novas formas
+          de descobrir marcas e participar de experiências.
+        </p>
+
+        <div class="buttons">
+          <a href="#sobre" class="btn primary">
+            Conhecer a NEXORA
+          </a>
+
+          <a href="#empresas" class="btn secondary">
+            Sou uma empresa
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="sobre">
+
+      <h2 class="section-title">O universo NEXORA</h2>
+
+      <p class="section-description">
+        Uma plataforma pensada para aproximar usuários
+        e empresas de maneira simples e organizada.
+      </p>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="symbol">◈</div>
+          <h3>Descubra</h3>
+          <p>
+            Explore campanhas e conheça marcas
+            através de experiências interativas.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="symbol">✦</div>
+          <h3>Participe</h3>
+          <p>
+            Participe das campanhas disponíveis
+            e acompanhe seu progresso.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="symbol">◇</div>
+          <h3>Acumule pontos</h3>
+          <p>
+            Acompanhe pontos demonstrativos
+            e seu histórico de participações.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="business" id="empresas">
+
+      <div class="business-content">
+
+        <span class="tag">PARA EMPRESAS</span>
+
+        <h2 class="section-title">
+          Sua marca merece ser descoberta.
+        </h2>
+
+        <p>
+          Apresente sua empresa, crie campanhas
+          e alcance pessoas através de experiências
+          dentro da plataforma NEXORA.
+        </p>
+
+        <a href="#inicio" class="btn primary">
+          Conhecer a plataforma
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 NEXORA. Todos os direitos reservados.</p>
+
+    <p style="margin-top: 12px;">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#empresas">Empresas</a>
+    </p>
+
+    <p style="margin-top: 12px;">
+      Versão demonstrativa — pontos sem valor monetário.
+    </p>
+  </footer>
+
+</body>
+</html>
